@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+artifacts/_staging_adapter/
+mlruns/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+artifacts/events.db*
+# model weights and local tracking stay out of git; JSON reports are kept
+artifacts/**/*.pt
+artifacts/**/*.safetensors
+artifacts/**/tokenizer*.json
+mlflow.db
+.nox/
+artifacts/fhir/
+artifacts/**/*.log
+artifacts/**/*.exit
+artifacts/**/*.parquet
+artifacts/**/*.err
