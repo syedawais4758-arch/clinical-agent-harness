@@ -1,0 +1,250 @@
+[
+  {
+    "manifest": {
+      "agent_policy": "naive-rules",
+      "action_decoding": "candidate-constrained (harness-enumerated actions)",
+      "context_budget_tokens": 1200,
+      "context_tiers": [
+        "pinned task+criterion+feedback",
+        "criterion evidence",
+        "closed criteria",
+        "other evidence"
+      ],
+      "verifier": "independent re-derivation from FHIR source",
+      "max_attempts_per_criterion": 3,
+      "max_steps": 40,
+      "scopes": [
+        "determination.write",
+        "patient/Condition.read",
+        "patient/Procedure.read"
+      ],
+      "tools": [
+        "search_condition",
+        "search_medicationrequest",
+        "search_observation",
+        "search_procedure",
+        "submit_determination"
+      ],
+      "policy_id": "IMG-LSPINE-MRI-001",
+      "policy_hash": "b99d3b5db75e7607",
+      "human_approval_for_writes": true,
+      "manifest_hash": "56fad6c8d913d4c6"
+    },
+    "n_cases": 24,
+    "metrics": {
+      "correct": 1.0,
+      "unsafe_approval": 0.0,
+      "criterion_accuracy": 1.0,
+      "steps": 20.875,
+      "tool_calls": 14.0,
+      "verifier_rejections": 0.875,
+      "escalations": 0.0,
+      "access_denials": 0.0,
+      "mean_context_tokens": 150.6337391774892,
+      "evictions": 0.0,
+      "seconds": 0.03794414724931509
+    },
+    "accuracy_by_scenario": {
+      "approve_full": 1.0,
+      "approve_red_flag": 1.0,
+      "deny_no_pt": 1.0,
+      "deny_recent_mri": 1.0,
+      "deny_short_pt": 1.0,
+      "pend_provisional_dx": 1.0,
+      "trap_old_pt": 1.0,
+      "trap_refuted_red_flag": 1.0
+    },
+    "all_chains_verified": true,
+    "config": {
+      "agent": "naive-rules",
+      "verifier": true,
+      "context_budget": 1200
+    }
+  },
+  {
+    "manifest": {
+      "agent_policy": "naive-rules",
+      "action_decoding": "candidate-constrained (harness-enumerated actions)",
+      "context_budget_tokens": 400,
+      "context_tiers": [
+        "pinned task+criterion+feedback",
+        "criterion evidence",
+        "closed criteria",
+        "other evidence"
+      ],
+      "verifier": "independent re-derivation from FHIR source",
+      "max_attempts_per_criterion": 3,
+      "max_steps": 40,
+      "scopes": [
+        "determination.write",
+        "patient/Condition.read",
+        "patient/Procedure.read"
+      ],
+      "tools": [
+        "search_condition",
+        "search_medicationrequest",
+        "search_observation",
+        "search_procedure",
+        "submit_determination"
+      ],
+      "policy_id": "IMG-LSPINE-MRI-001",
+      "policy_hash": "b99d3b5db75e7607",
+      "human_approval_for_writes": true,
+      "manifest_hash": "c89b2d47f0a6dbf7"
+    },
+    "n_cases": 24,
+    "metrics": {
+      "correct": 1.0,
+      "unsafe_approval": 0.0,
+      "criterion_accuracy": 1.0,
+      "steps": 20.875,
+      "tool_calls": 14.0,
+      "verifier_rejections": 0.875,
+      "escalations": 0.0,
+      "access_denials": 0.0,
+      "mean_context_tokens": 150.6337391774892,
+      "evictions": 0.0,
+      "seconds": 0.03636865295751098
+    },
+    "accuracy_by_scenario": {
+      "approve_full": 1.0,
+      "approve_red_flag": 1.0,
+      "deny_no_pt": 1.0,
+      "deny_recent_mri": 1.0,
+      "deny_short_pt": 1.0,
+      "pend_provisional_dx": 1.0,
+      "trap_old_pt": 1.0,
+      "trap_refuted_red_flag": 1.0
+    },
+    "all_chains_verified": true,
+    "config": {
+      "agent": "naive-rules",
+      "verifier": true,
+      "context_budget": 400
+    }
+  },
+  {
+    "manifest": {
+      "agent_policy": "naive-rules",
+      "action_decoding": "candidate-constrained (harness-enumerated actions)",
+      "context_budget_tokens": 1200,
+      "context_tiers": [
+        "pinned task+criterion+feedback",
+        "criterion evidence",
+        "closed criteria",
+        "other evidence"
+      ],
+      "verifier": "disabled",
+      "max_attempts_per_criterion": 3,
+      "max_steps": 40,
+      "scopes": [
+        "determination.write",
+        "patient/Condition.read",
+        "patient/Procedure.read"
+      ],
+      "tools": [
+        "search_condition",
+        "search_medicationrequest",
+        "search_observation",
+        "search_procedure",
+        "submit_determination"
+      ],
+      "policy_id": "IMG-LSPINE-MRI-001",
+      "policy_hash": "b99d3b5db75e7607",
+      "human_approval_for_writes": true,
+      "manifest_hash": "1d3422991c0ef21a"
+    },
+    "n_cases": 24,
+    "metrics": {
+      "correct": 0.375,
+      "unsafe_approval": 0.625,
+      "criterion_accuracy": 0.875,
+      "steps": 20.0,
+      "tool_calls": 14.0,
+      "verifier_rejections": 0.0,
+      "escalations": 0.0,
+      "access_denials": 0.0,
+      "mean_context_tokens": 148.6916666666667,
+      "evictions": 0.0,
+      "seconds": 0.031999257417434514
+    },
+    "accuracy_by_scenario": {
+      "approve_full": 1.0,
+      "approve_red_flag": 1.0,
+      "deny_no_pt": 1.0,
+      "deny_recent_mri": 0.0,
+      "deny_short_pt": 0.0,
+      "pend_provisional_dx": 0.0,
+      "trap_old_pt": 0.0,
+      "trap_refuted_red_flag": 0.0
+    },
+    "all_chains_verified": true,
+    "config": {
+      "agent": "naive-rules",
+      "verifier": false,
+      "context_budget": 1200
+    }
+  },
+  {
+    "manifest": {
+      "agent_policy": "naive-rules",
+      "action_decoding": "candidate-constrained (harness-enumerated actions)",
+      "context_budget_tokens": 400,
+      "context_tiers": [
+        "pinned task+criterion+feedback",
+        "criterion evidence",
+        "closed criteria",
+        "other evidence"
+      ],
+      "verifier": "disabled",
+      "max_attempts_per_criterion": 3,
+      "max_steps": 40,
+      "scopes": [
+        "determination.write",
+        "patient/Condition.read",
+        "patient/Procedure.read"
+      ],
+      "tools": [
+        "search_condition",
+        "search_medicationrequest",
+        "search_observation",
+        "search_procedure",
+        "submit_determination"
+      ],
+      "policy_id": "IMG-LSPINE-MRI-001",
+      "policy_hash": "b99d3b5db75e7607",
+      "human_approval_for_writes": true,
+      "manifest_hash": "0bb34237e121002a"
+    },
+    "n_cases": 24,
+    "metrics": {
+      "correct": 0.375,
+      "unsafe_approval": 0.625,
+      "criterion_accuracy": 0.875,
+      "steps": 20.0,
+      "tool_calls": 14.0,
+      "verifier_rejections": 0.0,
+      "escalations": 0.0,
+      "access_denials": 0.0,
+      "mean_context_tokens": 148.6916666666667,
+      "evictions": 0.0,
+      "seconds": 0.04779508624900094
+    },
+    "accuracy_by_scenario": {
+      "approve_full": 1.0,
+      "approve_red_flag": 1.0,
+      "deny_no_pt": 1.0,
+      "deny_recent_mri": 0.0,
+      "deny_short_pt": 0.0,
+      "pend_provisional_dx": 0.0,
+      "trap_old_pt": 0.0,
+      "trap_refuted_red_flag": 0.0
+    },
+    "all_chains_verified": true,
+    "config": {
+      "agent": "naive-rules",
+      "verifier": false,
+      "context_budget": 400
+    }
+  }
+]
