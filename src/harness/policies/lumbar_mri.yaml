@@ -1,0 +1,43 @@
+id: IMG-LSPINE-MRI-001
+title: MRI lumbar spine without contrast for low back pain
+service_code: "72148"
+criteria:
+  - id: rf_cauda_equina
+    description: Suspected cauda equina syndrome
+    kind: condition_present
+    resource_type: Condition
+    codes: ["G83.4"]
+    group: red_flag
+  - id: rf_malignancy
+    description: Active malignancy or personal history of malignancy
+    kind: condition_present
+    resource_type: Condition
+    codes: ["C", "Z85"]
+    group: red_flag
+  - id: rf_neuro_deficit
+    description: Radiculopathy with progressive neurological deficit
+    kind: condition_present
+    resource_type: Condition
+    codes: ["M54.1", "M51.1"]
+    group: red_flag
+  - id: req_lbp_dx
+    description: Documented low back pain diagnosis
+    kind: condition_present
+    resource_type: Condition
+    codes: ["M54.5"]
+    group: required
+  - id: req_conservative_pt
+    description: At least 6 weeks of physical therapy in the last 6 months
+    kind: therapy_duration
+    resource_type: Procedure
+    codes: ["97110", "97140", "97161", "97162", "97163"]
+    group: required
+    min_weeks: 6
+    lookback_days: 183
+  - id: req_no_recent_mri
+    description: No lumbar spine MRI in the past 12 months
+    kind: no_recent_procedure
+    resource_type: Procedure
+    codes: ["72148", "72149", "72158"]
+    group: required
+    lookback_days: 365
