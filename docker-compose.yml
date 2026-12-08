@@ -1,0 +1,17 @@
+services:
+  harness:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      HARNESS_AGENT: ${HARNESS_AGENT:-hf}
+      HARNESS_HF_MODEL: ${HARNESS_HF_MODEL:-Qwen/Qwen2.5-0.5B-Instruct}
+      HARNESS_DB: /srv/artifacts/events.db
+      HARNESS_FHIR_DIR: /srv/artifacts/fhir
+    volumes: ["./artifacts:/srv/artifacts", "hf:/models"]
+  # Point HARNESS_FHIR_DIR at exported bundles, or replace FhirStore with a client for this server:
+  hapi-fhir:
+    image: hapiproject/hapi:latest
+    ports: ["8080:8080"]
+    profiles: ["fhir"]
+volumes:
+  hf:
